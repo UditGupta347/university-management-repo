@@ -1,0 +1,29 @@
+[
+  {
+    "_id": "1731914801000",
+    "name": "Computer Science",
+    "abbreviation": "CS",
+    "type": "Engineering",
+    "address": "Building A, Room 101",
+    "isActive": true,
+    "createdAt": "2025-11-18T11:56:41.000Z"
+  },
+  {
+    "_id": "1731914802000",
+    "name": "Physics",
+    "abbreviation": "PHY",
+    "type": "Science",
+    "address": "Building B, Room 202",
+    "isActive": true,
+    "createdAt": "2025-11-18T11:56:42.000Z"
+  },
+  {
+    "_id": "1731914803000",
+    "name": "Mathematics",
+    "abbreviation": "MATH",
+    "type": "Science",
+    "address": "Building C, Room 303",
+    "isActive": true,
+    "createdAt": "2025-11-18T11:56:43.000Z"
+  }
+]

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - University Assignment System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2>Student Dashboard</h2>
+            </div>
+            
+            <div class="nav-section">
+                <h3>Navigation</h3>
+                <ul class="nav-menu">
+                    <li><a href="/student-dashboard" class="nav-link active">Home</a></li>
+                </ul>
+            </div>
+            
+            <div class="nav-footer">
+                <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+            </div>
+        </nav>
+        
+        <main class="main-content">
+            <div class="content-header">
+                <h1>Welcome, <span id="studentName">Student</span></h1>
+            </div>
+            
+            <p>This is a simple student dashboard page. In a real system, you would see your assignments and other information here.</p>
+            
+            <div id="message" class="message"></div>
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Ensure the user is logged in as a Student
+            try {
+                const response = await fetch('/api/auth/status');
+                const data = await response.json();
+
+                if (!data.authenticated || !data.user || data.user.role !== 'Student') {
+                    window.location.href = '/student-login';
+                    return;
+                }
+
+                document.getElementById('studentName').textContent = data.user.name || 'Student';
+            } catch (error) {
+                window.location.href = '/student-login';
+                return;
+            }
+
+            document.getElementById('logoutBtn').addEventListener('click', logout);
+        });
+    </script>
+</body>
+</html>

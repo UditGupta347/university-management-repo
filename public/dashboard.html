@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - University Assignment System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2>Admin Dashboard</h2>
+            </div>
+            
+            <div class="nav-section">
+                <h3>Navigation</h3>
+                <ul class="nav-menu">
+                    <li><a href="/departments" class="nav-link">Departments</a></li>
+                    <li><a href="/users" class="nav-link">Users</a></li>
+                    <li><a href="#" class="nav-link" id="addUserBtn">Add User</a></li>
+                </ul>
+            </div>
+            
+            <div class="nav-footer">
+                <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+            </div>
+        </nav>
+        
+        <main class="main-content">
+            <div class="content-header">
+                <h1>Dashboard Overview</h1>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card blue">
+                    <h3>Total Departments</h3>
+                    <div class="stat-number" id="totalDepartments">0</div>
+                </div>
+                
+                <div class="stat-card green">
+                    <h3>Total Students</h3>
+                    <div class="stat-number" id="totalStudents">0</div>
+                </div>
+                
+                <div class="stat-card orange">
+                    <h3>Total Professors</h3>
+                    <div class="stat-number" id="totalProfessors">0</div>
+                </div>
+                
+                <div class="stat-card purple">
+                    <h3>Total HODs</h3>
+                    <div class="stat-number" id="totalHods">0</div>
+                </div>
+            </div>
+            
+            <div class="footer">
+                <p>© 2025 Admin Dashboard. All rights reserved.</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add User Modal -->
+    <div id="addUserModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New User</h2>
+                <span class="close">&times;</span>
+            </div>
+            
+            <form id="addUserForm" class="modal-form">
+                <div class="form-group">
+                    <label for="userName">Name</label>
+                    <input type="text" id="userName" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="userEmail">Email</label>
+                    <input type="email" id="userEmail" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="userPassword">Password</label>
+                    <input type="password" id="userPassword" name="password" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="userRole">Role</label>
+                    <select id="userRole" name="role" required>
+                        <option value="">Select Role</option>
+                        <option value="student">Student</option>
+                        <option value="professor">Professor</option>
+                        <option value="hod">HOD</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="userDepartment">Department</label>
+                    <select id="userDepartment" name="department">
+                        <option value="">Select Department</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="userPhone">Phone (Optional)</label>
+                    <input type="tel" id="userPhone" name="phone">
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create User</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="message" class="message"></div>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Dashboard functionality
+        document.addEventListener('DOMContentLoaded', async () => {
+            await checkAuth();
+            await loadDashboardStats();
+            await loadDepartments();
+            
+            // Modal functionality
+            const modal = document.getElementById('addUserModal');
+            const addUserBtn = document.getElementById('addUserBtn');
+            const closeBtn = document.querySelector('.close');
+            const cancelBtn = document.getElementById('cancelBtn');
+            
+            addUserBtn.addEventListener('click', () => {
+                modal.style.display = 'block';
+            });
+            
+            closeBtn.addEventListener('click', () => {
+                modal.style.display = 'none';
+            });
+            
+            cancelBtn.addEventListener('click', () => {
+                modal.style.display = 'none';
+            });
+            
+            window.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+            
+            // Add user form submission
+            document.getElementById('addUserForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                await createUser();
+            });
+            
+            // Logout functionality
+            document.getElementById('logoutBtn').addEventListener('click', logout);
+        });
+
+        async function loadDashboardStats() {
+            try {
+                // Load user stats
+                const userResponse = await fetch('/api/users/stats');
+                const userData = await userResponse.json();
+                
+                if (userData.success) {
+                    document.getElementById('totalStudents').textContent = userData.stats.students;
+                    document.getElementById('totalProfessors').textContent = userData.stats.professors;
+                    document.getElementById('totalHods').textContent = userData.stats.hods;
+                }
+                
+                // Load department stats
+                const deptResponse = await fetch('/api/departments/stats');
+                const deptData = await deptResponse.json();
+                
+                if (deptData.success) {
+                    document.getElementById('totalDepartments').textContent = deptData.stats.totalDepartments;
+                }
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+
+        async function loadDepartments() {
+            try {
+                const response = await fetch('/api/departments');
+                const data = await response.json();
+                
+                if (data.success) {
+                    const select = document.getElementById('userDepartment');
+                    select.innerHTML = '<option value="">Select Department</option>';
+                    
+                    data.departments.forEach(dept => {
+                        const option = document.createElement('option');
+                        option.value = dept.abbreviation;
+                        option.textContent = `${dept.name} (${dept.abbreviation})`;
+                        select.appendChild(option);
+                    });
+                }
+            } catch (error) {
+                console.error('Error loading departments:', error);
+            }
+        }
+
+        async function createUser() {
+            const form = document.getElementById('addUserForm');
+            const formData = new FormData(form);
+            const userData = Object.fromEntries(formData);
+            console.log(userData);  
+            
+            
+            try {
+                const response = await fetch('/api/users', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(userData)
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showMessage('User created successfully and credentials sent via email!', 'success');
+                    form.reset();
+                    document.getElementById('addUserModal').style.display = 'none';
+                    await loadDashboardStats(); // Refresh stats
+                } else {
+                    showMessage(data.message, 'error');
+                }
+            } catch (error) {
+                showMessage('Error creating user. Please try again.', 'error');
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+[
+  {
+    "_id": "1731914703000",
+    "name": "Charlie Brown",
+    "email": "charlie.brown@university.edu",
+    "role": "Student",
+    "department": "MATH",
+    "phone": "555-123-4567",
+    "createdAt": "2025-11-18T11:55:03.000Z"
+  },
+  {
+    "_id": "1731914704000",
+    "name": "Dr. Evelyn Reed",
+    "email": "evelyn.reed@university.edu",
+    "role": "Professor",
+    "department": "CS",
+    "phone": "555-111-2222",
+    "createdAt": "2025-11-18T11:55:04.000Z"
+  },
+  {
+    "_id": "1731914705000",
+    "name": "Dr. Michael Kane",
+    "email": "michael.kane@university.edu",
+    "role": "HOD",
+    "department": "PHY",
+    "phone": "555-333-4444",
+    "createdAt": "2025-11-18T11:55:05.000Z"
+  },
+  {
+    "_id": "1764012132372",
+    "name": "devang",
+    "email": "devang@gmail.com",
+    "role": "Student",
+    "department": "CS",
+    "phone": "",
+    "password": "nfhurfneufe",
+    "createdAt": "2025-11-24T19:22:12.373Z"
+  },
+  {
+    "_id": "1764012887397",
+    "name": "ankit",
+    "email": "ankitthakur7496@gmail.com",
+    "role": "Student",
+    "department": "CS",
+    "phone": "",
+    "password": "ankit123",
+    "createdAt": "2025-11-24T19:34:47.397Z"
+  },
+  {
+    "_id": "1764063588676",
+    "name": "swayam",
+    "email": "swayam@gmail.com",
+    "role": "HOD",
+    "department": "CS",
+    "phone": "",
+    "password": "swayam123",
+    "createdAt": "2025-11-25T09:39:48.676Z"
+  }
+]
